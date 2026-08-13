@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="MB\ProductKeywords\Ui\RuleGridCollection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult"><arguments><argument name="mainTable" xsi:type="string">mb_product_keywords_rule</argument><argument name="resourceModel" xsi:type="string">MB\ProductKeywords\Model\ResourceModel\Rule</argument></arguments></virtualType>
+    <virtualType name="MB\ProductKeywords\Ui\ProfileGridCollection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult"><arguments><argument name="mainTable" xsi:type="string">mb_product_keywords_profile</argument><argument name="resourceModel" xsi:type="string">MB\ProductKeywords\Model\ResourceModel\Profile</argument></arguments></virtualType>
+    <virtualType name="MB\ProductKeywords\Ui\JobGridCollection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult"><arguments><argument name="mainTable" xsi:type="string">mb_product_keywords_job</argument><argument name="resourceModel" xsi:type="string">MB\ProductKeywords\Model\ResourceModel\Job</argument></arguments></virtualType>
+    <virtualType name="MB\ProductKeywords\Ui\StateGridCollection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult"><arguments><argument name="mainTable" xsi:type="string">mb_product_keywords_product</argument><argument name="resourceModel" xsi:type="string">MB\ProductKeywords\Model\ResourceModel\ProductState</argument></arguments></virtualType>
+    <virtualType name="MB\ProductKeywords\Ui\LogGridCollection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult"><arguments><argument name="mainTable" xsi:type="string">mb_product_keywords_log</argument><argument name="resourceModel" xsi:type="string">MB\ProductKeywords\Model\ResourceModel\Log</argument></arguments></virtualType>
+    <virtualType name="MB\ProductKeywords\Ui\AuditGridCollection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult"><arguments><argument name="mainTable" xsi:type="string">mb_product_keywords_audit</argument><argument name="resourceModel" xsi:type="string">MB\ProductKeywords\Model\ResourceModel\Audit</argument></arguments></virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments><argument name="collections" xsi:type="array">
+            <item name="mb_product_keywords_rule_listing_data_source" xsi:type="string">MB\ProductKeywords\Ui\RuleGridCollection</item>
+            <item name="mb_product_keywords_profile_listing_data_source" xsi:type="string">MB\ProductKeywords\Ui\ProfileGridCollection</item>
+            <item name="mb_product_keywords_job_listing_data_source" xsi:type="string">MB\ProductKeywords\Ui\JobGridCollection</item>
+            <item name="mb_product_keywords_state_listing_data_source" xsi:type="string">MB\ProductKeywords\Ui\StateGridCollection</item>
+            <item name="mb_product_keywords_log_listing_data_source" xsi:type="string">MB\ProductKeywords\Ui\LogGridCollection</item>
+            <item name="mb_product_keywords_audit_listing_data_source" xsi:type="string">MB\ProductKeywords\Ui\AuditGridCollection</item>
+        </argument></arguments>
+    </type>
+</config>

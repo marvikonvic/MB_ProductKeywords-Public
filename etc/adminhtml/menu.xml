@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="MB_ProductKeywords::root" title="Product Keywords" module="MB_ProductKeywords" sortOrder="850" resource="MB_ProductKeywords::root"/>
+        <add id="MB_ProductKeywords::dashboard" title="Dashboard" module="MB_ProductKeywords" sortOrder="10" parent="MB_ProductKeywords::root" action="mb_product_keywords/dashboard/index" resource="MB_ProductKeywords::dashboard"/>
+        <add id="MB_ProductKeywords::rules_view" title="Rules" module="MB_ProductKeywords" sortOrder="20" parent="MB_ProductKeywords::root" action="mb_product_keywords/rule/index" resource="MB_ProductKeywords::rules_view"/>
+        <add id="MB_ProductKeywords::profiles_view" title="Readiness Profiles" module="MB_ProductKeywords" sortOrder="30" parent="MB_ProductKeywords::root" action="mb_product_keywords/profile/index" resource="MB_ProductKeywords::profiles_view"/>
+        <add id="MB_ProductKeywords::jobs" title="Jobs" module="MB_ProductKeywords" sortOrder="40" parent="MB_ProductKeywords::root" action="mb_product_keywords/job/index" resource="MB_ProductKeywords::jobs"/>
+        <add id="MB_ProductKeywords::states" title="Product Statuses" module="MB_ProductKeywords" sortOrder="50" parent="MB_ProductKeywords::root" action="mb_product_keywords/state/index" resource="MB_ProductKeywords::states"/>
+        <add id="MB_ProductKeywords::logs" title="Logs" module="MB_ProductKeywords" sortOrder="60" parent="MB_ProductKeywords::root" action="mb_product_keywords/log/index" resource="MB_ProductKeywords::logs"/>
+        <add id="MB_ProductKeywords::audit" title="Audit Log" module="MB_ProductKeywords" sortOrder="65" parent="MB_ProductKeywords::root" action="mb_product_keywords/audit/index" resource="MB_ProductKeywords::logs"/>
+        <add id="MB_ProductKeywords::config" title="Configuration" module="MB_ProductKeywords" sortOrder="70" parent="MB_ProductKeywords::root" action="adminhtml/system_config/edit/section/mb_product_keywords" resource="MB_ProductKeywords::config"/>
+    </menu>
+</config>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="MB\ProductKeywords\Api\KeywordGeneratorInterface" type="MB\ProductKeywords\Model\KeywordGenerator"/>
+    <preference for="MB\ProductKeywords\Api\JobManagerInterface" type="MB\ProductKeywords\Model\JobManager"/>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mb_product_keywords_generate" xsi:type="object">MB\ProductKeywords\Console\Command\GenerateCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

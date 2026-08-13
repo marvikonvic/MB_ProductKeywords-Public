@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<acl xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <resources>
+        <resource id="Magento_Backend::admin">
+            <resource id="MB_ProductKeywords::root" title="Product Keywords Generator" sortOrder="850">
+                <resource id="MB_ProductKeywords::dashboard" title="Dashboard" sortOrder="10"/>
+                <resource id="MB_ProductKeywords::rules" title="Rules" sortOrder="20">
+                    <resource id="MB_ProductKeywords::rules_view" title="View Rules" sortOrder="10"/>
+                    <resource id="MB_ProductKeywords::rules_save" title="Save Rules" sortOrder="20"/>
+                    <resource id="MB_ProductKeywords::rules_delete" title="Delete Rules" sortOrder="30"/>
+                </resource>
+                <resource id="MB_ProductKeywords::profiles" title="Readiness Profiles" sortOrder="30">
+                    <resource id="MB_ProductKeywords::profiles_view" title="View Profiles" sortOrder="10"/>
+                    <resource id="MB_ProductKeywords::profiles_save" title="Save Profiles" sortOrder="20"/>
+                    <resource id="MB_ProductKeywords::profiles_delete" title="Delete Profiles" sortOrder="30"/>
+                </resource>
+                <resource id="MB_ProductKeywords::generate" title="Generate Keywords" sortOrder="40"/>
+                <resource id="MB_ProductKeywords::force" title="Force Regenerate" sortOrder="50"/>
+                <resource id="MB_ProductKeywords::jobs" title="Jobs" sortOrder="60"/>
+                <resource id="MB_ProductKeywords::states" title="Product Statuses" sortOrder="70"/>
+                <resource id="MB_ProductKeywords::logs" title="Logs" sortOrder="80"/>
+                <resource id="MB_ProductKeywords::reindex" title="Reindex Catalog Search" sortOrder="90"/>
+                <resource id="MB_ProductKeywords::config" title="Configuration" sortOrder="100"/>
+            </resource>
+        </resource>
+    </resources>
+</acl>
