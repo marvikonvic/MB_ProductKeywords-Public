@@ -14,8 +14,6 @@ Magento 2 modul automatski generiše sadržaj postojećeg globalnog product atri
 
 Modul koristi naziv proizvoda, dozvoljene vrednosti filterable atributa, Category pravila, Attribute Set pravila i ručno definisane sinonime. Podržava Preview, readiness proveru, kontrolisanu masovnu obradu, dashboard, operativni log i audit log.
 
-OpenAI API nije deo prve verzije.
-
 ## Postojeći ciljni atribut
 
 | Podešavanje | Vrednost |
@@ -492,8 +490,6 @@ Cron mora redovno da izvršava Magento cron. Ako je `Automatically Reindex Catal
 This Magento 2 module automatically generates content for the existing global `keywords` product attribute to improve internal catalog search through OpenSearch.
 
 It uses the product name, eligible filterable attribute values, Category rules, Attribute Set rules, and manually defined synonyms. It provides Preview, readiness checks, controlled bulk processing, a dashboard, operational logs, and audit logs.
-
-The OpenAI API is not included in version 1.0.0.
 
 ## Existing target attribute
 
