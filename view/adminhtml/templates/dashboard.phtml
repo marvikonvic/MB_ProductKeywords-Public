@@ -24,7 +24,7 @@ $job = $block->getLatestJob();
             <?= $block->getBlockHtml('formkey') ?>
             <button type="submit" class="action-primary"><span><?= $block->escapeHtml(__('Generate Missing Keywords')) ?></span></button>
         </form>
-        <form method="post" action="<?= $block->escapeUrl($block->getUrl('mb_product_keywords/dashboard/generate')) ?>" data-mage-init='{"Magento_Ui/js/modal/confirm":{"message":"<?= $block->escapeHtmlAttr((string)__('Force regeneration can overwrite module-generated values. Continue?')) ?>"}}'>
+        <form method="post" action="<?= $block->escapeUrl($block->getUrl('mb_product_keywords/dashboard/generate')) ?>" data-mage-init="<?= $block->escapeHtmlAttr(json_encode(['MB_ProductKeywords/js/confirm-submit' => ['message' => (string)__('Force regeneration can overwrite module-generated values. Continue?')]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)) ?>">
             <?= $block->getBlockHtml('formkey') ?><input type="hidden" name="force" value="1"/>
             <button type="submit" class="action-secondary"><span><?= $block->escapeHtml(__('Force Regenerate All')) ?></span></button>
         </form>
@@ -41,7 +41,7 @@ $job = $block->getLatestJob();
             <button type="submit" name="protect" value="1" class="action-secondary"><span><?= $block->escapeHtml(__('Protect')) ?></span></button>
             <button type="submit" name="protect" value="0" class="action-secondary"><span><?= $block->escapeHtml(__('Remove Protection')) ?></span></button>
         </form>
-        <form method="post" action="<?= $block->escapeUrl($block->getUrl('mb_product_keywords/dashboard/reindex')) ?>" data-mage-init='{"Magento_Ui/js/modal/confirm":{"message":"<?= $block->escapeHtmlAttr((string)__('Run a full Catalog Search reindex now?')) ?>"}}'>
+        <form method="post" action="<?= $block->escapeUrl($block->getUrl('mb_product_keywords/dashboard/reindex')) ?>" data-mage-init="<?= $block->escapeHtmlAttr(json_encode(['MB_ProductKeywords/js/confirm-submit' => ['message' => (string)__('Run a full Catalog Search reindex now?')]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)) ?>">
             <?= $block->getBlockHtml('formkey') ?>
             <button type="submit" class="action-secondary"><span><?= $block->escapeHtml(__('Reindex Catalog Search')) ?></span></button>
         </form>

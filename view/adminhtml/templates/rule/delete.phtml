@@ -3,7 +3,7 @@
 $ruleId = (int)$block->getRequest()->getParam('rule_id');
 ?>
 <?php if ($ruleId > 0): ?>
-<form method="post" action="<?= $block->escapeUrl($block->getUrl('mb_product_keywords/rule/delete')) ?>" data-mage-init='{"Magento_Ui/js/modal/confirm":{"message":"<?= $block->escapeHtmlAttr((string)__('Delete this rule?')) ?>"}}'>
+<form method="post" action="<?= $block->escapeUrl($block->getUrl('mb_product_keywords/rule/delete')) ?>" data-mage-init="<?= $block->escapeHtmlAttr(json_encode(['MB_ProductKeywords/js/confirm-submit' => ['message' => (string)__('Delete this rule?')]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)) ?>">
     <?= $block->getBlockHtml('formkey') ?><input type="hidden" name="rule_id" value="<?= $block->escapeHtmlAttr((string)$ruleId) ?>"/>
     <button type="submit" class="action-delete"><span><?= $block->escapeHtml(__('Delete Rule')) ?></span></button>
 </form>
