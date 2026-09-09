@@ -1,0 +1,13 @@
+.mb-product-keywords-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mb-product-keywords-actions > form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+}

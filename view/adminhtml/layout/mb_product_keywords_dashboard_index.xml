@@ -1,4 +1,5 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head><css src="MB_ProductKeywords::css/dashboard.css"/></head>
     <body><referenceContainer name="content"><block class="MB\ProductKeywords\Block\Adminhtml\Dashboard" name="mb.product.keywords.dashboard" template="MB_ProductKeywords::dashboard.phtml"/></referenceContainer></body>
 </page>
