@@ -75,6 +75,9 @@ class KeywordNormalizer
 
     private function clean(string $value): string
     {
+        // Keep words separated when parentheses touch surrounding text.
+        $value = str_replace(['(', ')'], ' ', $value);
+        $value = str_replace(['"', '®', '°', '©', 'º'], '', $value);
         $value = preg_replace('/\s+/u', ' ', trim($value)) ?? '';
         return trim($value, " \t\n\r\0\x0B,");
     }

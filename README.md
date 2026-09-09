@@ -965,3 +965,9 @@ U polju **Custom Keywords** za Category ili Attribute Set pravilo možete korist
 ## `{category}` shortcode — English
 
 Use `{category}` in **Custom Keywords** of a Category or Attribute Set rule, for example `sale, {category}`. It expands to the first terminal assigned product category, not the rule target category. Assigned ancestors are excluded when a descendant is also assigned. Branches follow tree position order from the root, with category ID breaking position ties. System and store roots are excluded. Default-scope names are used because `keywords` is global. With no category the token is removed. The rule must still match the product. Preview displays the expansion; existing generated values require explicit Force Regenerate.
+
+## Ignorisani znakovi / Ignored characters
+
+Pri generisanju i pregledu uklanjaju se `" ( ) ® ° © º` iz svih izvora. Zagrade se zamenjuju razmakom da se reči ne spoje. Izvorni nazivi se ne menjaju. Postojeće ključne reči zahtevaju Force Regenerate.
+
+Generation and preview remove `" ( ) ® ° © º` from all sources. Parentheses become spaces to avoid merging words. Source names are unchanged. Existing keywords require Force Regenerate.
