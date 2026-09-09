@@ -19,7 +19,7 @@ class KeywordNormalizerTest extends TestCase
     {
         $values = $this->normalizer->fromName('Hisense TELEVIZOR 50A6Q 50" LED 4K SMART TV');
 
-        self::assertContains('Hisense TELEVIZOR 50A6Q 50 LED 4K SMART TV', $values);
+        self::assertContains('Hisense TELEVIZOR 50A6Q 50 inča', $values);
         self::assertNotContains('50"', $values);
         self::assertContains('50', $values);
         self::assertContains('4K', $values);
@@ -33,15 +33,16 @@ class KeywordNormalizerTest extends TestCase
         self::assertContains('CEP5464DX', $values);
     }
 
-    public function testRemovesIgnoredSymbolsFromAllSources(): void
+    public function testConvertsSymbolsToKeywordSeparators(): void
     {
         self::assertSame(
-            ['TV 50', 'Brand', '90C', 'Model black'],
+            ['TV 50 inča', 'Brand', '90', 'C', 'Model', 'black'],
             $this->normalizer->deduplicate(['TV 50"', 'Brand®©', '90°ºC', 'Model(black)', 'Brand'])
         );
-        self::assertSame([], $this->normalizer->splitCustom('"()®°©º'));
+        self::assertSame([], $this->normalizer->splitCustom('()®°©º'));
+        self::assertSame('43 inča, 109 cm', $this->normalizer->join(['43" (109 cm)', ',,', '109 cm'], 100));
         self::assertSame(['{category}'], $this->normalizer->splitCustom('{category}'));
-        self::assertSame('TV 50, Brand', $this->normalizer->join(['TV 50"', 'Brand®'], 100));
+        self::assertSame('TV 50 inča, Brand', $this->normalizer->join(['TV 50"', 'Brand®'], 100));
     }
 
     public function testDeduplicatesCaseInsensitively(): void

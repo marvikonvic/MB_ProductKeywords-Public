@@ -45,14 +45,16 @@ class KeywordNormalizer
         $result = [];
         $seen = [];
         foreach ($values as $value) {
-            $clean = $this->clean((string)$value);
-            if ($clean === '') {
-                continue;
-            }
-            $key = mb_strtolower($clean, 'UTF-8');
-            if (!isset($seen[$key])) {
-                $seen[$key] = true;
-                $result[] = $clean;
+            foreach (explode(',', $this->clean((string)$value)) as $part) {
+                $clean = trim($part);
+                if ($clean === '') {
+                    continue;
+                }
+                $key = mb_strtolower($clean, 'UTF-8');
+                if (!isset($seen[$key])) {
+                    $seen[$key] = true;
+                    $result[] = $clean;
+                }
             }
         }
 
@@ -75,10 +77,10 @@ class KeywordNormalizer
 
     private function clean(string $value): string
     {
-        // Keep words separated when parentheses touch surrounding text.
-        $value = str_replace(['(', ')'], ' ', $value);
-        $value = str_replace(['"', '®', '°', '©', 'º'], '', $value);
+        $value = str_replace('"', ' inča,', $value);
+        $value = str_replace(['(', ')', '®', '°', '©', 'º'], ',', $value);
         $value = preg_replace('/\s+/u', ' ', trim($value)) ?? '';
+        $value = preg_replace('/(?:\s*,\s*)+/u', ', ', $value) ?? '';
         return trim($value, " \t\n\r\0\x0B,");
     }
 

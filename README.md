@@ -966,8 +966,8 @@ U polju **Custom Keywords** za Category ili Attribute Set pravilo možete korist
 
 Use `{category}` in **Custom Keywords** of a Category or Attribute Set rule, for example `sale, {category}`. It expands to the first terminal assigned product category, not the rule target category. Assigned ancestors are excluded when a descendant is also assigned. Branches follow tree position order from the root, with category ID breaking position ties. System and store roots are excluded. Default-scope names are used because `keywords` is global. With no category the token is removed. The rule must still match the product. Preview displays the expansion; existing generated values require explicit Force Regenerate.
 
-## Ignorisani znakovi / Ignored characters
+## Obrada znakova / Symbol handling
 
-Pri generisanju i pregledu uklanjaju se `" ( ) ® ° © º` iz svih izvora. Zagrade se zamenjuju razmakom da se reči ne spoje. Izvorni nazivi se ne menjaju. Postojeće ključne reči zahtevaju Force Regenerate.
+Znak `"` postaje ` inča,`, a `( ) ® ° © º` postaju razdvajači (zarezi). Prazne stavke, dupli zarezi i ponovljene vrednosti se uklanjaju. Primer: `43" (109 cm)` → `43 inča, 109 cm`. Važi za sve izvore, uključujući naziv iz `{category}`. Izvorni nazivi se ne menjaju. Postojeće ključne reči zahtevaju Force Regenerate.
 
-Generation and preview remove `" ( ) ® ° © º` from all sources. Parentheses become spaces to avoid merging words. Source names are unchanged. Existing keywords require Force Regenerate.
+The `"` character becomes ` inča,`; `( ) ® ° © º` become comma separators. Empty entries, duplicate commas and repeated values are removed. Example: `43" (109 cm)` → `43 inča, 109 cm`. Applies to all sources, including the expanded `{category}` name. Source names are unchanged. Existing keywords require Force Regenerate.
