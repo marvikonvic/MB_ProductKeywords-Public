@@ -1,0 +1,7 @@
+/* The core Dashboard glyph also applies to this submenu item. */
+.admin__menu [data-ui-id="menu-mb-productkeywords-dashboard"] > a::before {
+    font-family: 'Admin Icons';
+    font-style: normal;
+    font-weight: normal;
+    margin-right: .8rem;
+}
