@@ -957,3 +957,11 @@ bin/magento mb:product-keywords:generate --force --product-id=123 --sync
 ```
 
 Magento cron must run regularly. When `Automatically Reindex Catalog Search = No`, a completed job invalidates `catalogsearch_fulltext`; the schedule indexer or an administrator performs the reindex.
+
+## Shortcode `{category}` — Srpski
+
+U polju **Custom Keywords** za Category ili Attribute Set pravilo možete koristiti `{category}`. Primer: `akcija, {category}`. Zamenjuje se nazivom prve krajnje dodeljene kategorije proizvoda (npr. `Televizori 40 - 50 inča`), a ne kategorije iz pravila. Dodeljeni roditelj se izostavlja ako je dodeljen i njegov potomak. Više grana se poredi po redosledu pozicija od korena, uz ID kao razrešenje jednakih pozicija. Sistemski i store koreni se izostavljaju. Koristi se naziv iz podrazumevanog scope-a, jer je `keywords` globalan. Ako nema kategorije, shortcode se uklanja. Pravilo i dalje mora odgovarati proizvodu. Preview prikazuje zamenjenu vrednost; postojeći rezultati zahtevaju eksplicitni Force Regenerate.
+
+## `{category}` shortcode — English
+
+Use `{category}` in **Custom Keywords** of a Category or Attribute Set rule, for example `sale, {category}`. It expands to the first terminal assigned product category, not the rule target category. Assigned ancestors are excluded when a descendant is also assigned. Branches follow tree position order from the root, with category ID breaking position ties. System and store roots are excluded. Default-scope names are used because `keywords` is global. With no category the token is removed. The rule must still match the product. Preview displays the expansion; existing generated values require explicit Force Regenerate.

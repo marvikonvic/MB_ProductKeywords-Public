@@ -20,7 +20,8 @@ class RuleMatcher
         private readonly CollectionFactory $ruleCollectionFactory,
         private readonly CategoryCollectionFactory $categoryCollectionFactory,
         private readonly SerializerInterface $serializer,
-        private readonly KeywordNormalizer $normalizer
+        private readonly KeywordNormalizer $normalizer,
+        private readonly CategoryKeywordResolver $categoryKeywordResolver
     ) {
     }
 
@@ -48,6 +49,12 @@ class RuleMatcher
 
             $matchedRuleIds[] = (int)$rule->getId();
             $values = $this->normalizer->splitCustom((string)$rule->getData('keywords'));
+            foreach ($values as &$value) {
+                if (str_contains($value, '{category}')) {
+                    $value = str_replace('{category}', $this->categoryKeywordResolver->resolve($product), $value);
+                }
+            }
+            unset($value);
             if ($type === 'attribute_set') {
                 $attributeSetValues = array_merge($attributeSetValues, $values);
             } else {

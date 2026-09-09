@@ -152,3 +152,5 @@
 "skipped","Preskočeno"
 "manually_protected","Ručno zaštićeno"
 "error","Greška"
+
+"Separate values with commas, semicolons, or new lines. Use {category} for the first assigned child category in tree order.","Odvojite vrednosti zarezima, tačka-zarezima ili novim redovima. Koristite {category} za prvu dodeljenu potkategoriju prema redosledu u stablu."
