@@ -1,12 +1,22 @@
-# Magento 2 Product Keywords Generator
+# Magento 2 Product Keywords Generator 1.0.1
 
 [Srpski](#srpski) | [English](#english)
-
-> Status: verzija 1.0.0 je implementirana kao Composer-ready Magento 2 modul. Runtime potvrda na stvarnoj Magento/OpenSearch instalaciji i dalje je potrebna.
 
 ---
 
 # Srpski
+
+## Izmene u verziji 1.0.1
+
+- Novi redosled ključnih reči: pun naziv proizvoda → vrednost atributa `model` → model bez razmaka → ostali pojmovi i vrednosti kao ranije.
+- Atribut `model` se uključuje i kada nije filterabilan. Prazna vrednost se preskače, a duplikati se uklanjaju.
+- Primer: `BEKO UGRADNI KOMBINOVANI FRIŽIDER BCNE 400 E40SN, BCNE 400 E40SN, BCNE400E40SN, BEKO, UGRADNI, KOMBINOVANI, FRIŽIDER, BCNE, 400, E40SN`.
+- Rules formular prikazuje odgovarajući izbor prema polju **Rule Type**: **Category** prikazuje sve kategorije i podkategorije iz svih stabala, a **Attribute Set** sve atribut setove proizvoda.
+- Oba izbora podržavaju pretragu i izbor više stavki. Stablo kategorija podržava sve nivoe podkategorija.
+- **Apply to Child Categories** prikazuje se samo za kategorijska pravila.
+- Postojeća pravila za kategorije i atribut setove, `{category}` i normalizacija dijakritike ostaju nepromenjeni.
+
+Za već obrađene proizvode u režimu **Generate Only Once**, novi redosled se primenjuje nakon **Force Regenerate**. Postojeće provere spremnosti i ručna zaštita proizvoda i dalje važe.
 
 ## Pregled
 
@@ -36,6 +46,8 @@ Konačan redosled je:
 
 ```text
 Pun naziv proizvoda
+→ vrednost atributa model
+→ model bez razmaka
 → pojedinačni pojmovi iz naziva
 → normalizovane varijante
 → dozvoljene vrednosti Filterable (with results) atributa
@@ -485,6 +497,18 @@ Cron mora redovno da izvršava Magento cron. Ako je `Automatically Reindex Catal
 
 # English
 
+## Changes in version 1.0.1
+
+- New keyword order: full product name → `model` attribute value → model without spaces → remaining terms and values in their existing order.
+- The `model` attribute is included even when it is not filterable. Empty values are skipped and duplicates are removed.
+- Example: `BEKO UGRADNI KOMBINOVANI FRIŽIDER BCNE 400 E40SN, BCNE 400 E40SN, BCNE400E40SN, BEKO, UGRADNI, KOMBINOVANI, FRIŽIDER, BCNE, 400, E40SN`.
+- The Rules form displays the appropriate selector for **Rule Type**: **Category** lists all categories and subcategories across all trees; **Attribute Set** lists all product attribute sets.
+- Both selectors support search and multiple selections. The category tree supports every subcategory level.
+- **Apply to Child Categories** is displayed only for category rules.
+- Existing category and attribute set rules, `{category}`, and diacritic handling remain unchanged.
+
+For previously processed products in **Generate Only Once** mode, apply the new order using **Force Regenerate**. Existing readiness checks and manual product protection still apply.
+
 ## Overview
 
 This Magento 2 module automatically generates content for the existing global `keywords` product attribute to improve internal catalog search through OpenSearch.
@@ -513,6 +537,8 @@ The final order is:
 
 ```text
 Full product name
+→ model attribute value
+→ model without spaces
 → individual name terms
 → normalized variants
 → eligible Filterable (with results) attribute values
