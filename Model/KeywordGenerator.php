@@ -46,6 +46,7 @@ class KeywordGenerator implements KeywordGeneratorInterface
         $rules = $this->ruleMatcher->match($product);
         $details = [
             'name_values' => $this->normalizer->fromName((string)$product->getName()),
+            'model_values' => $this->attributeValueProvider->getModelValues($product),
             'attribute_values' => $attributeResult->getValues(),
             'eligible_attribute_codes' => $attributeResult->getEligibleCodes(),
             'excluded_attributes' => $attributeResult->getExcluded(),
@@ -96,7 +97,9 @@ class KeywordGenerator implements KeywordGeneratorInterface
         }
 
         $values = array_merge(
-            $details['name_values'],
+            array_slice($details['name_values'], 0, 1),
+            $details['model_values'],
+            array_slice($details['name_values'], 1),
             $details['attribute_values'],
             $details['attribute_set_values'],
             $details['category_values']

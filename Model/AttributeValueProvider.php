@@ -19,6 +19,27 @@ class AttributeValueProvider
     ) {
     }
 
+    public function getModelValues(Product $product): array
+    {
+        $raw = $product->getData('model');
+        if ($raw === null || $raw === '' || $raw === []) {
+            return [];
+        }
+
+        $attribute = $product->getResource()->getAttribute('model');
+        $value = $attribute && $attribute->usesSource()
+            ? $attribute->getSource()->getOptionText($raw)
+            : $raw;
+
+        $values = [];
+        foreach (is_array($value) ? $value : [$value] as $model) {
+            $values[] = (string)$model;
+            $values[] = preg_replace('/\s+/u', '', (string)$model) ?? (string)$model;
+        }
+
+        return $this->normalizer->deduplicate($values);
+    }
+
     public function collect(Product $product): AttributeValueResult
     {
         $excludedCodes = $this->config->getExcludedAttributeCodes();
