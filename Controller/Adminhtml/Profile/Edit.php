@@ -18,7 +18,7 @@ class Edit extends Action
     public function execute():Page
     {
         $page=$this->pageFactory->create();
-        $page->setActiveMenu('MB_ProductKeywords::profiles_view');
+        $page->setActiveMenu('Magento_Backend::stores');
         $page->getConfig()->getTitle()->prepend((int)$this->getRequest()->getParam('profile_id')?__('Edit Readiness Profile'):__('New Readiness Profile'));
         return $page;
     }

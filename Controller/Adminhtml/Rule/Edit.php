@@ -30,7 +30,7 @@ class Edit extends Action
         }
         $this->registry->register('mb_product_keywords_rule', $rule);
         $page=$this->pageFactory->create();
-        $page->setActiveMenu('MB_ProductKeywords::rules_view');
+        $page->setActiveMenu('Magento_Backend::stores');
         $page->getConfig()->getTitle()->prepend($id ? __('Edit Rule') : __('New Rule'));
         return $page;
     }

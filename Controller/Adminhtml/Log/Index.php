@@ -16,7 +16,7 @@ class Index extends Action
     }public function execute():Page
     {
         $page=$this->pageFactory->create();
-        $page->setActiveMenu('MB_ProductKeywords::logs');
+        $page->setActiveMenu('Magento_Backend::stores');
         $page->getConfig()->getTitle()->prepend(__('Product Keyword Logs'));
         return $page;
     }
