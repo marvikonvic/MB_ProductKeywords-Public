@@ -78,6 +78,16 @@ class Config
         return array_values(array_unique(array_map('trim', $codes)));
     }
 
+    public function getExcludedAttributeSetIds(): array
+    {
+        $values = explode(',', $this->value('general/excluded_attribute_set_ids'));
+
+        return array_values(array_unique(array_filter(
+            array_map('intval', $values),
+            static fn (int $id): bool => $id > 0
+        )));
+    }
+
     private function flag(string $path): bool
     {
         return $this->scopeConfig->isSetFlag(self::PREFIX . $path, ScopeInterface::SCOPE_STORE, 0);

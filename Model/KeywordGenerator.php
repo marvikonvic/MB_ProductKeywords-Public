@@ -41,6 +41,15 @@ class KeywordGenerator implements KeywordGeneratorInterface
             return new GenerationResult('skipped', '', 'Module is disabled.');
         }
 
+        if (in_array((int)$product->getAttributeSetId(), $this->config->getExcludedAttributeSetIds(), true)) {
+            $reason = 'Product attribute set is excluded from keyword generation.';
+            if (!$preview) {
+                $this->logWriter->write('info', 'skipped', $reason, $product, $jobId);
+            }
+
+            return new GenerationResult('skipped', (string)$product->getData('keywords'), $reason);
+        }
+
         $attributeResult = $this->attributeValueProvider->collect($product);
         $readiness = $this->readinessChecker->check($product, $attributeResult);
         $rules = $this->ruleMatcher->match($product);

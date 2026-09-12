@@ -1,10 +1,18 @@
-# Magento 2 Product Keywords Generator 1.0.1
+# Magento 2 Product Keywords Generator 1.0.2
 
 [Srpski](#srpski) | [English](#english)
 
 ---
 
 # Srpski
+
+## Izmene u verziji 1.0.2
+
+- Podešavanja su premeštena u **Stores → Configuration → Extensions → Product Keywords Generator**.
+- Dodato je polje **Excluded Attribute Sets** odmah posle **Excluded Attribute Codes**, sa izborom više atribut setova.
+- Proizvodi iz izabranih setova preskaču se u redovnoj obradi, **Force Regenerate** i **Preview**. Postojeće ključne reči i ručna zaštita ostaju sačuvani.
+- Prazan izbor ne isključuje nijedan atribut set. Preskakanje tokom generisanja beleži se u logu.
+- Ažurirani su srpski prevodi i dokumentacija.
 
 ## Izmene u verziji 1.0.1
 
@@ -23,6 +31,12 @@ Za već obrađene proizvode u režimu **Generate Only Once**, novi redosled se p
 Magento 2 modul automatski generiše sadržaj postojećeg globalnog product atributa `keywords` radi poboljšanja interne kataloške pretrage preko OpenSearch-a.
 
 Modul koristi naziv proizvoda, dozvoljene vrednosti filterable atributa, Category pravila, Attribute Set pravila i ručno definisane sinonime. Podržava Preview, readiness proveru, kontrolisanu masovnu obradu, dashboard, operativni log i audit log.
+
+Podešavanja modula: **Stores → Configuration → Extensions → Product Keywords Generator**.
+
+## Isključeni atribut setovi
+
+U podešavanjima modula, odmah posle **Excluded Attribute Codes**, polje **Excluded Attribute Sets** omogućava izbor više atribut setova. Proizvodi iz tih setova preskaču se pri generisanju, uključujući **Force Regenerate** i **Preview**. Postojeće ključne reči i stanje ručne zaštite ostaju sačuvani. Prazan izbor ne isključuje nijedan set. Izuzetak se proverava i za već kreirane poslove kada obrada stigne do proizvoda.
 
 ## Postojeći ciljni atribut
 
@@ -485,6 +499,14 @@ Cron mora redovno da izvršava Magento cron. Ako je `Automatically Reindex Catal
 
 # English
 
+## Changes in version 1.0.2
+
+- Settings moved to **Stores → Configuration → Extensions → Product Keywords Generator**.
+- Added **Excluded Attribute Sets** immediately after **Excluded Attribute Codes**, with multiple selection support.
+- Products in selected sets are skipped during regular generation, **Force Regenerate**, and **Preview**. Existing keywords and manual protection are preserved.
+- An empty selection excludes no attribute sets. Skips during generation are recorded in the log.
+- Updated Serbian translations and documentation.
+
 ## Changes in version 1.0.1
 
 - New keyword order: full product name → `model` attribute value → model without spaces → remaining terms and values in their existing order.
@@ -502,6 +524,12 @@ For previously processed products in **Generate Only Once** mode, apply the new 
 This Magento 2 module automatically generates content for the existing global `keywords` product attribute to improve internal catalog search through OpenSearch.
 
 It uses the product name, eligible filterable attribute values, Category rules, Attribute Set rules, and manually defined synonyms. It provides Preview, readiness checks, controlled bulk processing, a dashboard, operational logs, and audit logs.
+
+Module settings: **Stores → Configuration → Extensions → Product Keywords Generator**.
+
+## Excluded attribute sets
+
+In module configuration, **Excluded Attribute Sets** follows **Excluded Attribute Codes** and supports selecting multiple product attribute sets. Products in these sets are skipped during generation, including **Force Regenerate** and **Preview**. Existing keywords and manual protection state are preserved. An empty selection excludes no sets. The exclusion also applies to queued jobs when each product is processed.
 
 ## Existing target attribute
 

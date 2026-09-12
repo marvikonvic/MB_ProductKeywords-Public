@@ -2,9 +2,12 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
+        <tab id="extensions" translate="label" sortOrder="500">
+            <label>Extensions</label>
+        </tab>
         <section id="mb_product_keywords" translate="label" type="text" sortOrder="850" showInDefault="1" showInWebsite="0" showInStore="0">
             <label>Product Keywords Generator</label>
-            <tab>catalog</tab>
+            <tab>extensions</tab>
             <resource>MB_ProductKeywords::config</resource>
             <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1">
                 <label>General</label>
@@ -22,6 +25,12 @@
                 <field id="excluded_attribute_codes" translate="label comment" type="textarea" sortOrder="40" showInDefault="1">
                     <label>Excluded Attribute Codes</label>
                     <comment>Comma, space, semicolon, or line separated. Default: boja_all, energetski_razred_all.</comment>
+                </field>
+                <field id="excluded_attribute_set_ids" translate="label comment" type="multiselect" sortOrder="50" showInDefault="1">
+                    <label>Excluded Attribute Sets</label>
+                    <source_model>Magento\Catalog\Model\Product\AttributeSet\Options</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment>Skip products in the selected attribute sets, including Preview and Force Regenerate. Existing keywords are preserved. Leave empty to exclude no attribute sets.</comment>
                 </field>
             </group>
             <group id="readiness" translate="label" type="text" sortOrder="20" showInDefault="1">

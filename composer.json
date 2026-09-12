@@ -1,7 +1,7 @@
 {
   "name": "mb/module-product-keywords",
   "description": "Deterministic Magento 2 product keywords generator for OpenSearch catalog search.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "magento2-module",
   "license": "proprietary",
   "require": {
