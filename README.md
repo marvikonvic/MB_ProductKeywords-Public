@@ -26,19 +26,7 @@ Modul koristi naziv proizvoda, dozvoljene vrednosti filterable atributa, Categor
 
 ## Postojeći ciljni atribut
 
-| Podešavanje | Vrednost |
-|---|---|
-| Attribute code | `keywords` |
-| Catalog Input Type | Text Field |
-| Scope | Global |
-| Use in Search | Yes |
-| Search Weight | 2 |
-| Visible in Advanced Search | Yes |
-| Use in Filter Options | Yes |
-| Use for Promo Rule Conditions | Yes |
-| Search engine | OpenSearch |
-
-Pre implementacije mora se proveriti `backend_type` i maksimalna dužina atributa. Ako je `varchar`, generator mora poštovati ograničenje od 255 karaktera. Za duže vrednosti potreban je `text` tip.
+Attribute code: `keywords`
 
 ## Izvori ključnih reči
 
@@ -517,19 +505,7 @@ It uses the product name, eligible filterable attribute values, Category rules, 
 
 ## Existing target attribute
 
-| Setting | Value |
-|---|---|
-| Attribute code | `keywords` |
-| Catalog Input Type | Text Field |
-| Scope | Global |
-| Use in Search | Yes |
-| Search Weight | 2 |
-| Visible in Advanced Search | Yes |
-| Use in Filter Options | Yes |
-| Use for Promo Rule Conditions | Yes |
-| Search engine | OpenSearch |
-
-Before implementation, the module must verify the attribute `backend_type` and maximum length. If it is `varchar`, generated content must respect the 255-character limit. Longer content requires a `text` backend type.
+Attribute code: `keywords`
 
 ## Keyword sources
 
