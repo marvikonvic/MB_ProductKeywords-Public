@@ -1,8 +1,8 @@
-# Magento 2 Product Keywords Generator 1.0.2
+# Magento 2 Product Keywords Generator 1.0.2 — Public Presentation
 
 ![Version 1.0.2](https://img.shields.io/badge/version-1.0.2-blue)
 ![Magento 2.4.7-p3 tested](https://img.shields.io/badge/Magento-2.4.7--p3%20tested-orange)
-![PHP 8.1–8.4](https://img.shields.io/badge/PHP-8.1--8.4-777BB4)
+![PHP 8.1-8.4](https://img.shields.io/badge/PHP-8.1--8.4-777BB4)
 
 [Srpski](#srpski) | [English](#english)
 
@@ -38,7 +38,6 @@
 - [Tehnički principi](#sr-tehnicki-principi)
 - [Kriterijumi prihvatanja](#sr-kriterijumi-prihvatanja)
 - [Informacije potrebne pre instalacije i runtime potvrde](#sr-informacije-potrebne-pre-instalacije-i-runtime-potvrde)
-- [Instalacija i komande](#sr-instalacija-i-komande)
 - [Snimci ekrana](#sr-snimci-ekrana)
 - [Izmene u verziji 1.0.2](#sr-izmene-u-verziji-1-0-2)
 - [Izmene u verziji 1.0.1](#sr-izmene-u-verziji-1-0-1)
@@ -75,7 +74,6 @@
 - [Technical principles](#en-technical-principles)
 - [Acceptance criteria](#en-acceptance-criteria)
 - [Information required before installation and runtime verification](#en-information-required-before-installation-and-runtime-verification)
-- [Installation and commands](#en-installation-and-commands)
 - [Shortcode `{category}` — Srpski](#en-shortcode-category-srpski)
 - [`{category}` shortcode — English](#en-category-shortcode-english)
 - [Obrada znakova / Symbol handling](#en-obrada-znakova-symbol-handling)
@@ -127,7 +125,7 @@ Podešavanja modula: **Stores → Configuration → Extensions → Product Keywo
 | Magento | Magento 2 instalacija sa standardnim Catalog, CatalogSearch, Backend, Config, Cron, EAV i UI modulima. Testirano na **2.4.7-p3**. |
 | PHP | **8.1–8.4**, uz izbor verzije kompatibilne sa konkretnom Magento instalacijom. Staging testiranje je potvrđeno na **8.3.33**. |
 | PHP ekstenzije | Standardne Magento PHP ekstenzije, uključujući `mbstring` za obradu ključnih reči. |
-| Composer | Composer za instalaciju i ažuriranje paketa `mb/module-product-keywords`. |
+
 | Ciljni atribut | Postojeći product atribut sa kodom `keywords`. |
 | Cron | Aktivan Magento cron za asinhrone poslove i redovnu obradu. |
 | Kataloška pretraga | Podešena Magento kataloška pretraga i indeksiranje; modul je namenjen generisanju ključnih reči za pretragu preko OpenSearch-a. |
@@ -618,33 +616,6 @@ Sve Admin operacije koje menjaju podatke koriste POST, Magento form key, ACL pro
 - batch veličina i politika čuvanja logova;
 - konačni readiness zahtevi po Attribute Setu.
 
-<a id="sr-instalacija-i-komande"></a>
-
-## Instalacija i komande
-
-Composer paket je `mb/module-product-keywords`, a Magento modul `MB_ProductKeywords`. Kopirajte paket kroz Composer repository ili u `app/code/MB/ProductKeywords`, zatim iz Magento root direktorijuma pokrenite:
-
-```bash
-bin/magento module:enable MB_ProductKeywords
-bin/magento setup:upgrade
-bin/magento cache:clean
-```
-
-Generisanje kroz CLI:
-
-```bash
-# Kreira asinhroni job
-bin/magento mb:product-keywords:generate
-
-# Odmah obrađuje batch-eve
-bin/magento mb:product-keywords:generate --sync
-
-# Prisilno regeneriše izabrani proizvod
-bin/magento mb:product-keywords:generate --force --product-id=123 --sync
-```
-
-Cron mora redovno da izvršava Magento cron. Ako je `Automatically Reindex Catalog Search = No`, završeni job invalidira `catalogsearch_fulltext`; reindex izvršava schedule indexer ili administrator.
-
 <a id="sr-snimci-ekrana"></a>
 
 ## Snimci ekrana
@@ -653,51 +624,51 @@ Prikaz modula na Stagento instalaciji. Snimci prikazuju konkretna podešavanja i
 
 ### Navigacija
 
-![Navigacija](docs/screenshots/navigation.png)
+![Navigacija](docs/images/navigation.png)
 
 ### Opšta podešavanja
 
-![Opšta podešavanja](docs/screenshots/general.png)
+![Opšta podešavanja](docs/images/general.png)
 
 ### Provera spremnosti
 
-![Provera spremnosti](docs/screenshots/readiness.png)
+![Provera spremnosti](docs/images/readiness.png)
 
 ### Obrada i logovanje
 
-![Obrada i logovanje](docs/screenshots/processing-logging.png)
+![Obrada i logovanje](docs/images/processing-logging.png)
 
 ### Pravilo za atribut set
 
-![Pravilo za atribut set](docs/screenshots/rules.png)
+![Pravilo za atribut set](docs/images/rules.png)
 
 ### Poslovi generisanja
 
-![Poslovi generisanja](docs/screenshots/keyword-jobs.png)
+![Poslovi generisanja](docs/images/keyword-jobs.png)
 
 ### Statusi proizvoda — pregled
 
-![Statusi proizvoda — pregled](docs/screenshots/product-statuses-1.png)
+![Statusi proizvoda — pregled](docs/images/product-statuses-1.png)
 
 ### Statusi proizvoda — čekanje na podatke
 
-![Statusi proizvoda — čekanje na podatke](docs/screenshots/product-statuses-2.png)
+![Statusi proizvoda — čekanje na podatke](docs/images/product-statuses-2.png)
 
 ### Statusi proizvoda — razlozi preskakanja
 
-![Statusi proizvoda — razlozi preskakanja](docs/screenshots/product-statuses-3.png)
+![Statusi proizvoda — razlozi preskakanja](docs/images/product-statuses-3.png)
 
 ### Log generisanja
 
-![Log generisanja](docs/screenshots/product-logs.png)
+![Log generisanja](docs/images/product-logs.png)
 
 ### Ključne reči na proizvodu
 
-![Ključne reči na proizvodu](docs/screenshots/keywords-1.png)
+![Ključne reči na proizvodu](docs/images/keywords-1.png)
 
 ### Ključne reči — nastavak prikaza
 
-![Ključne reči — nastavak prikaza](docs/screenshots/keywords-2.png)
+![Ključne reči — nastavak prikaza](docs/images/keywords-2.png)
 
 <a id="sr-izmene-u-verziji-1-0-2"></a>
 
@@ -765,7 +736,7 @@ Module settings: **Stores → Configuration → Extensions → Product Keywords 
 | Magento | A Magento 2 installation with the standard Catalog, CatalogSearch, Backend, Config, Cron, EAV and UI modules. Tested on **2.4.7-p3**. |
 | PHP | **8.1–8.4**, using a version compatible with the installed Magento release. Staging testing is confirmed on **8.3.33**. |
 | PHP extensions | Standard Magento PHP extensions, including `mbstring` for keyword processing. |
-| Composer | Composer to install and update `mb/module-product-keywords`. |
+
 | Target attribute | An existing product attribute with the code `keywords`. |
 | Cron | Active Magento cron for asynchronous jobs and regular processing. |
 | Catalog search | Configured Magento catalog search and indexing; the module generates keywords for OpenSearch-backed search. |
@@ -1256,53 +1227,6 @@ All data-changing Admin operations use POST, a Magento form key, ACL validation,
 - batch size and log-retention policy;
 - final readiness requirements per Attribute Set.
 
-<a id="en-installation-and-commands"></a>
-
-## Installation and commands
-
-The Composer package is `mb/module-product-keywords` and the Magento module is `MB_ProductKeywords`. Install it through a Composer repository or copy it to `app/code/MB/ProductKeywords`, then run from the Magento root:
-
-```bash
-bin/magento module:enable MB_ProductKeywords
-bin/magento setup:upgrade
-bin/magento cache:clean
-```
-
-CLI generation:
-
-```bash
-# Create an asynchronous job
-bin/magento mb:product-keywords:generate
-
-# Process batches immediately
-bin/magento mb:product-keywords:generate --sync
-
-# Force-regenerate one product
-bin/magento mb:product-keywords:generate --force --product-id=123 --sync
-```
-
-Magento cron must run regularly. When `Automatically Reindex Catalog Search = No`, a completed job invalidates `catalogsearch_fulltext`; the schedule indexer or an administrator performs the reindex.
-
-<a id="en-shortcode-category-srpski"></a>
-
-## Shortcode `{category}` — Srpski
-
-U polju **Custom Keywords** za Category ili Attribute Set pravilo možete koristiti `{category}`. Primer: `akcija, {category}`. Zamenjuje se nazivom prve krajnje dodeljene kategorije proizvoda (npr. `Televizori 40 - 50 inča`), a ne kategorije iz pravila. Dodeljeni roditelj se izostavlja ako je dodeljen i njegov potomak. Više grana se poredi po redosledu pozicija od korena, uz ID kao razrešenje jednakih pozicija. Sistemski i store koreni se izostavljaju. Koristi se naziv iz podrazumevanog scope-a, jer je `keywords` globalan. Ako nema kategorije, shortcode se uklanja. Pravilo i dalje mora odgovarati proizvodu. Preview prikazuje zamenjenu vrednost; postojeći rezultati zahtevaju eksplicitni Force Regenerate.
-
-<a id="en-category-shortcode-english"></a>
-
-## `{category}` shortcode — English
-
-Use `{category}` in **Custom Keywords** of a Category or Attribute Set rule, for example `sale, {category}`. It expands to the first terminal assigned product category, not the rule target category. Assigned ancestors are excluded when a descendant is also assigned. Branches follow tree position order from the root, with category ID breaking position ties. System and store roots are excluded. Default-scope names are used because `keywords` is global. With no category the token is removed. The rule must still match the product. Preview displays the expansion; existing generated values require explicit Force Regenerate.
-
-<a id="en-obrada-znakova-symbol-handling"></a>
-
-## Obrada znakova / Symbol handling
-
-Znak `"` postaje ` inča,`, a `( ) ® ° © º` postaju razdvajači (zarezi). Prazne stavke, dupli zarezi i ponovljene vrednosti se uklanjaju. Primer: `43" (109 cm)` → `43 inča, 109 cm`. Važi za sve izvore, uključujući naziv iz `{category}`. Izvorni nazivi se ne menjaju. Postojeće ključne reči zahtevaju Force Regenerate.
-
-The `"` character becomes ` inča,`; `( ) ® ° © º` become comma separators. Empty entries, duplicate commas and repeated values are removed. Example: `43" (109 cm)` → `43 inča, 109 cm`. Applies to all sources, including the expanded `{category}` name. Source names are unchanged. Existing keywords require Force Regenerate.
-
 <a id="en-screenshots"></a>
 
 ## Screenshots
@@ -1311,51 +1235,51 @@ The module on the Stagento installation. Screenshots show the settings and data 
 
 ### Navigation
 
-![Navigation](docs/screenshots/navigation.png)
+![Navigation](docs/images/navigation.png)
 
 ### General settings
 
-![General settings](docs/screenshots/general.png)
+![General settings](docs/images/general.png)
 
 ### Readiness settings
 
-![Readiness settings](docs/screenshots/readiness.png)
+![Readiness settings](docs/images/readiness.png)
 
 ### Processing and logging
 
-![Processing and logging](docs/screenshots/processing-logging.png)
+![Processing and logging](docs/images/processing-logging.png)
 
 ### Attribute set rule
 
-![Attribute set rule](docs/screenshots/rules.png)
+![Attribute set rule](docs/images/rules.png)
 
 ### Keyword jobs
 
-![Keyword jobs](docs/screenshots/keyword-jobs.png)
+![Keyword jobs](docs/images/keyword-jobs.png)
 
 ### Product statuses — overview
 
-![Product statuses — overview](docs/screenshots/product-statuses-1.png)
+![Product statuses — overview](docs/images/product-statuses-1.png)
 
 ### Product statuses — waiting for data
 
-![Product statuses — waiting for data](docs/screenshots/product-statuses-2.png)
+![Product statuses — waiting for data](docs/images/product-statuses-2.png)
 
 ### Product statuses — skip reasons
 
-![Product statuses — skip reasons](docs/screenshots/product-statuses-3.png)
+![Product statuses — skip reasons](docs/images/product-statuses-3.png)
 
 ### Generation log
 
-![Generation log](docs/screenshots/product-logs.png)
+![Generation log](docs/images/product-logs.png)
 
 ### Product keywords
 
-![Product keywords](docs/screenshots/keywords-1.png)
+![Product keywords](docs/images/keywords-1.png)
 
 ### Product keywords — continued view
 
-![Product keywords — continued view](docs/screenshots/keywords-2.png)
+![Product keywords — continued view](docs/images/keywords-2.png)
 
 <a id="en-changes-in-version-1-0-2"></a>
 
