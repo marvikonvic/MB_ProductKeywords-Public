@@ -2,12 +2,12 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
-        <tab id="extensions" translate="label" sortOrder="500">
+        <tab id="mb_extensions" translate="label" sortOrder="500">
             <label>Extensions</label>
         </tab>
         <section id="mb_product_keywords" translate="label" type="text" sortOrder="850" showInDefault="1" showInWebsite="0" showInStore="0">
             <label>Product Keywords Generator</label>
-            <tab>extensions</tab>
+            <tab>mb_extensions</tab>
             <resource>MB_ProductKeywords::config</resource>
             <group id="navigation" translate="label" type="text" sortOrder="5" showInDefault="1">
                 <label>Navigation</label>

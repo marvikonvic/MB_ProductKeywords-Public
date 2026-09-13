@@ -8,6 +8,12 @@ use Magento\Framework\Data\Form\Element\AbstractElement;
 
 class Navigation extends Field
 {
+    public function render(AbstractElement $element)
+    {
+        return '<tr id="row_' . $this->escapeHtmlAttr($element->getHtmlId()) . '">'
+            . '<td colspan="4">' . $this->_getElementHtml($element) . '</td></tr>';
+    }
+
     protected function _getElementHtml(AbstractElement $element)
     {
         $links = [
@@ -19,16 +25,17 @@ class Navigation extends Field
             ['Logs', 'log', 'logs'],
             ['Audit Log', 'audit', 'logs'],
         ];
-        $html = '<ul class="mb-product-keywords-navigation">';
+        $html = '<nav class="mb-product-keywords-navigation" aria-label="'
+            . $this->escapeHtmlAttr(__('Product Keywords Generator')) . '">';
         foreach ($links as [$label, $controller, $resource]) {
             if (!$this->_authorization->isAllowed('MB_ProductKeywords::' . $resource)) {
                 continue;
             }
-            $html .= '<li><a href="' . $this->escapeUrl($this->getUrl(
+            $html .= '<a class="mb-product-keywords-navigation__link" href="' . $this->escapeUrl($this->getUrl(
                 'mb_product_keywords/' . $controller . '/index'
-            )) . '">' . $this->escapeHtml(__($label)) . '</a></li>';
+            )) . '">' . $this->escapeHtml(__($label)) . '</a>';
         }
 
-        return $html . '</ul>';
+        return $html . '</nav>';
     }
 }
