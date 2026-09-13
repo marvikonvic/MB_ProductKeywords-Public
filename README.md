@@ -6,26 +6,6 @@
 
 # Srpski
 
-## Izmene u verziji 1.0.2
-
-- Podešavanja su premeštena u **Stores → Configuration → Extensions → Product Keywords Generator**.
-- Dodato je polje **Excluded Attribute Sets** odmah posle **Excluded Attribute Codes**, sa izborom više atribut setova.
-- Proizvodi iz izabranih setova preskaču se u redovnoj obradi, **Force Regenerate** i **Preview**. Postojeće ključne reči i ručna zaštita ostaju sačuvani.
-- Prazan izbor ne isključuje nijedan atribut set. Preskakanje tokom generisanja beleži se u logu.
-- Ažurirani su srpski prevodi i dokumentacija.
-
-## Izmene u verziji 1.0.1
-
-- Novi redosled ključnih reči: pun naziv proizvoda → vrednost atributa `model` → model bez razmaka → ostali pojmovi i vrednosti kao ranije.
-- Atribut `model` se uključuje i kada nije filterabilan. Prazna vrednost se preskače, a duplikati se uklanjaju.
-- Primer: `BEKO UGRADNI KOMBINOVANI FRIŽIDER BCNE 400 E40SN, BCNE 400 E40SN, BCNE400E40SN, BEKO, UGRADNI, KOMBINOVANI, FRIŽIDER, BCNE, 400, E40SN`.
-- Rules formular prikazuje odgovarajući izbor prema polju **Rule Type**: **Category** prikazuje sve kategorije i podkategorije iz svih stabala, a **Attribute Set** sve atribut setove proizvoda.
-- Oba izbora podržavaju pretragu i izbor više stavki. Stablo kategorija podržava sve nivoe podkategorija.
-- **Apply to Child Categories** prikazuje se samo za kategorijska pravila.
-- Postojeća pravila za kategorije i atribut setove, `{category}` i normalizacija dijakritike ostaju nepromenjeni.
-
-Za već obrađene proizvode u režimu **Generate Only Once**, novi redosled se primenjuje nakon **Force Regenerate**. Postojeće provere spremnosti i ručna zaštita proizvoda i dalje važe.
-
 ## Pregled
 
 Magento 2 modul automatski generiše sadržaj postojećeg globalnog product atributa `keywords` radi poboljšanja interne kataloške pretrage preko OpenSearch-a.
@@ -33,6 +13,21 @@ Magento 2 modul automatski generiše sadržaj postojećeg globalnog product atri
 Modul koristi naziv proizvoda, dozvoljene vrednosti filterable atributa, Category pravila, Attribute Set pravila i ručno definisane sinonime. Podržava Preview, readiness proveru, kontrolisanu masovnu obradu, dashboard, operativni log i audit log.
 
 Podešavanja modula: **Stores → Configuration → Extensions → Product Keywords Generator**.
+
+## Funkcije
+
+- Generisanje ključnih reči iz naziva proizvoda, atributa `model` i dozvoljenih vrednosti filterabilnih atributa.
+- Dodavanje modela bez razmaka i uklanjanje duplih ključnih reči.
+- Pravila za kategorije i atribut setove, sa prilagođenim izrazima, prioritetima i podrškom za `{category}`.
+- Pretraga i višestruki izbor kategorija, podkategorija i atribut setova u pravilima.
+- Isključivanje pojedinačnih atributa i celih atribut setova iz obrade.
+- Preview, režimi generisanja i Force Regenerate, uz poštovanje ručne zaštite i isključenih atribut setova.
+- Provere spremnosti proizvoda: opis, slika, status, vidljivost i potrebne vrednosti atributa.
+- Asinhroni poslovi, obrada u batch-evima, CLI i automatsko dodavanje u red nakon čuvanja proizvoda.
+- Dashboard, statusi proizvoda, pregled poslova, operativni log i audit log.
+- Podešavanje indeksiranja kataloške pretrage, detaljnosti logovanja i zadržavanja logova.
+- Navigaciona dugmad u Stores → Configuration → Extensions → Product Keywords Generator, uz ACL kontrolu pristupa.
+- Engleski Admin tekstovi i srpski latinični prevodi.
 
 ## Isključeni atribut setovi
 
@@ -495,29 +490,81 @@ bin/magento mb:product-keywords:generate --force --product-id=123 --sync
 
 Cron mora redovno da izvršava Magento cron. Ako je `Automatically Reindex Catalog Search = No`, završeni job invalidira `catalogsearch_fulltext`; reindex izvršava schedule indexer ili administrator.
 
+## Snimci ekrana
+
+Prikaz modula na Stagento instalaciji. Snimci prikazuju konkretna podešavanja i podatke sa te instalacije.
+
+### Navigacija
+
+![Navigacija](docs/screenshots/navigation.png)
+
+### Opšta podešavanja
+
+![Opšta podešavanja](docs/screenshots/general.png)
+
+### Provera spremnosti
+
+![Provera spremnosti](docs/screenshots/readiness.png)
+
+### Obrada i logovanje
+
+![Obrada i logovanje](docs/screenshots/processing-logging.png)
+
+### Pravilo za atribut set
+
+![Pravilo za atribut set](docs/screenshots/rules.png)
+
+### Poslovi generisanja
+
+![Poslovi generisanja](docs/screenshots/keyword-jobs.png)
+
+### Statusi proizvoda — pregled
+
+![Statusi proizvoda — pregled](docs/screenshots/product-statuses-1.png)
+
+### Statusi proizvoda — čekanje na podatke
+
+![Statusi proizvoda — čekanje na podatke](docs/screenshots/product-statuses-2.png)
+
+### Statusi proizvoda — razlozi preskakanja
+
+![Statusi proizvoda — razlozi preskakanja](docs/screenshots/product-statuses-3.png)
+
+### Log generisanja
+
+![Log generisanja](docs/screenshots/product-logs.png)
+
+### Ključne reči na proizvodu
+
+![Ključne reči na proizvodu](docs/screenshots/keywords-1.png)
+
+### Ključne reči — nastavak prikaza
+
+![Ključne reči — nastavak prikaza](docs/screenshots/keywords-2.png)
+
+## Izmene u verziji 1.0.2
+
+- Podešavanja su premeštena u **Stores → Configuration → Extensions → Product Keywords Generator**.
+- Dodato je polje **Excluded Attribute Sets** odmah posle **Excluded Attribute Codes**, sa izborom više atribut setova.
+- Proizvodi iz izabranih setova preskaču se u redovnoj obradi, **Force Regenerate** i **Preview**. Postojeće ključne reči i ručna zaštita ostaju sačuvani.
+- Prazan izbor ne isključuje nijedan atribut set. Preskakanje tokom generisanja beleži se u logu.
+- Ažurirani su srpski prevodi i dokumentacija.
+
+## Izmene u verziji 1.0.1
+
+- Novi redosled ključnih reči: pun naziv proizvoda → vrednost atributa `model` → model bez razmaka → ostali pojmovi i vrednosti kao ranije.
+- Atribut `model` se uključuje i kada nije filterabilan. Prazna vrednost se preskače, a duplikati se uklanjaju.
+- Primer: `BEKO UGRADNI KOMBINOVANI FRIŽIDER BCNE 400 E40SN, BCNE 400 E40SN, BCNE400E40SN, BEKO, UGRADNI, KOMBINOVANI, FRIŽIDER, BCNE, 400, E40SN`.
+- Rules formular prikazuje odgovarajući izbor prema polju **Rule Type**: **Category** prikazuje sve kategorije i podkategorije iz svih stabala, a **Attribute Set** sve atribut setove proizvoda.
+- Oba izbora podržavaju pretragu i izbor više stavki. Stablo kategorija podržava sve nivoe podkategorija.
+- **Apply to Child Categories** prikazuje se samo za kategorijska pravila.
+- Postojeća pravila za kategorije i atribut setove, `{category}` i normalizacija dijakritike ostaju nepromenjeni.
+
+Za već obrađene proizvode u režimu **Generate Only Once**, novi redosled se primenjuje nakon **Force Regenerate**. Postojeće provere spremnosti i ručna zaštita proizvoda i dalje važe.
+
 ---
 
 # English
-
-## Changes in version 1.0.2
-
-- Settings moved to **Stores → Configuration → Extensions → Product Keywords Generator**.
-- Added **Excluded Attribute Sets** immediately after **Excluded Attribute Codes**, with multiple selection support.
-- Products in selected sets are skipped during regular generation, **Force Regenerate**, and **Preview**. Existing keywords and manual protection are preserved.
-- An empty selection excludes no attribute sets. Skips during generation are recorded in the log.
-- Updated Serbian translations and documentation.
-
-## Changes in version 1.0.1
-
-- New keyword order: full product name → `model` attribute value → model without spaces → remaining terms and values in their existing order.
-- The `model` attribute is included even when it is not filterable. Empty values are skipped and duplicates are removed.
-- Example: `BEKO UGRADNI KOMBINOVANI FRIŽIDER BCNE 400 E40SN, BCNE 400 E40SN, BCNE400E40SN, BEKO, UGRADNI, KOMBINOVANI, FRIŽIDER, BCNE, 400, E40SN`.
-- The Rules form displays the appropriate selector for **Rule Type**: **Category** lists all categories and subcategories across all trees; **Attribute Set** lists all product attribute sets.
-- Both selectors support search and multiple selections. The category tree supports every subcategory level.
-- **Apply to Child Categories** is displayed only for category rules.
-- Existing category and attribute set rules, `{category}`, and diacritic handling remain unchanged.
-
-For previously processed products in **Generate Only Once** mode, apply the new order using **Force Regenerate**. Existing readiness checks and manual product protection still apply.
 
 ## Overview
 
@@ -526,6 +573,21 @@ This Magento 2 module automatically generates content for the existing global `k
 It uses the product name, eligible filterable attribute values, Category rules, Attribute Set rules, and manually defined synonyms. It provides Preview, readiness checks, controlled bulk processing, a dashboard, operational logs, and audit logs.
 
 Module settings: **Stores → Configuration → Extensions → Product Keywords Generator**.
+
+## Features
+
+- Generate keywords from the product name, `model` attribute and eligible filterable attribute values.
+- Add the model without spaces and remove duplicate keywords.
+- Category and attribute set rules with custom terms, priorities and `{category}` support.
+- Search and multiple selection of categories, subcategories and attribute sets in rules.
+- Exclude individual attributes and entire attribute sets from processing.
+- Preview, generation modes and Force Regenerate, respecting manual protection and excluded attribute sets.
+- Product readiness checks for description, image, status, visibility and required attribute values.
+- Asynchronous jobs, batch processing, CLI and automatic queuing after product save.
+- Dashboard, product statuses, job monitoring, operational logs and audit logs.
+- Configurable catalog search indexing, logging detail and log retention.
+- Navigation buttons under Stores → Configuration → Extensions → Product Keywords Generator with ACL access control.
+- English Admin text and Serbian Latin translations.
 
 ## Excluded attribute sets
 
@@ -1001,3 +1063,75 @@ Use `{category}` in **Custom Keywords** of a Category or Attribute Set rule, for
 Znak `"` postaje ` inča,`, a `( ) ® ° © º` postaju razdvajači (zarezi). Prazne stavke, dupli zarezi i ponovljene vrednosti se uklanjaju. Primer: `43" (109 cm)` → `43 inča, 109 cm`. Važi za sve izvore, uključujući naziv iz `{category}`. Izvorni nazivi se ne menjaju. Postojeće ključne reči zahtevaju Force Regenerate.
 
 The `"` character becomes ` inča,`; `( ) ® ° © º` become comma separators. Empty entries, duplicate commas and repeated values are removed. Example: `43" (109 cm)` → `43 inča, 109 cm`. Applies to all sources, including the expanded `{category}` name. Source names are unchanged. Existing keywords require Force Regenerate.
+
+## Screenshots
+
+The module on the Stagento installation. Screenshots show the settings and data used on that installation.
+
+### Navigation
+
+![Navigation](docs/screenshots/navigation.png)
+
+### General settings
+
+![General settings](docs/screenshots/general.png)
+
+### Readiness settings
+
+![Readiness settings](docs/screenshots/readiness.png)
+
+### Processing and logging
+
+![Processing and logging](docs/screenshots/processing-logging.png)
+
+### Attribute set rule
+
+![Attribute set rule](docs/screenshots/rules.png)
+
+### Keyword jobs
+
+![Keyword jobs](docs/screenshots/keyword-jobs.png)
+
+### Product statuses — overview
+
+![Product statuses — overview](docs/screenshots/product-statuses-1.png)
+
+### Product statuses — waiting for data
+
+![Product statuses — waiting for data](docs/screenshots/product-statuses-2.png)
+
+### Product statuses — skip reasons
+
+![Product statuses — skip reasons](docs/screenshots/product-statuses-3.png)
+
+### Generation log
+
+![Generation log](docs/screenshots/product-logs.png)
+
+### Product keywords
+
+![Product keywords](docs/screenshots/keywords-1.png)
+
+### Product keywords — continued view
+
+![Product keywords — continued view](docs/screenshots/keywords-2.png)
+
+## Changes in version 1.0.2
+
+- Settings moved to **Stores → Configuration → Extensions → Product Keywords Generator**.
+- Added **Excluded Attribute Sets** immediately after **Excluded Attribute Codes**, with multiple selection support.
+- Products in selected sets are skipped during regular generation, **Force Regenerate**, and **Preview**. Existing keywords and manual protection are preserved.
+- An empty selection excludes no attribute sets. Skips during generation are recorded in the log.
+- Updated Serbian translations and documentation.
+
+## Changes in version 1.0.1
+
+- New keyword order: full product name → `model` attribute value → model without spaces → remaining terms and values in their existing order.
+- The `model` attribute is included even when it is not filterable. Empty values are skipped and duplicates are removed.
+- Example: `BEKO UGRADNI KOMBINOVANI FRIŽIDER BCNE 400 E40SN, BCNE 400 E40SN, BCNE400E40SN, BEKO, UGRADNI, KOMBINOVANI, FRIŽIDER, BCNE, 400, E40SN`.
+- The Rules form displays the appropriate selector for **Rule Type**: **Category** lists all categories and subcategories across all trees; **Attribute Set** lists all product attribute sets.
+- Both selectors support search and multiple selections. The category tree supports every subcategory level.
+- **Apply to Child Categories** is displayed only for category rules.
+- Existing category and attribute set rules, `{category}`, and diacritic handling remain unchanged.
+
+For previously processed products in **Generate Only Once** mode, apply the new order using **Force Regenerate**. Existing readiness checks and manual product protection still apply.
