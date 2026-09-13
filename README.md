@@ -1,5 +1,9 @@
 # Magento 2 Product Keywords Generator 1.0.2
 
+![Version 1.0.2](https://img.shields.io/badge/version-1.0.2-blue)
+![Magento 2.4.7-p3 tested](https://img.shields.io/badge/Magento-2.4.7--p3%20tested-orange)
+![PHP 8.1–8.4](https://img.shields.io/badge/PHP-8.1--8.4-777BB4)
+
 [Srpski](#srpski) | [English](#english)
 
 ## Sadržaj / Table of Contents
@@ -9,6 +13,7 @@
 
 - [Pregled](#sr-pregled)
 - [Funkcije](#sr-funkcije)
+- [Sistemski zahtevi / System Requirements](#sr-system-requirements)
 - [Isključeni atribut setovi](#sr-iskljuceni-atribut-setovi)
 - [Postojeći ciljni atribut](#sr-postojeci-ciljni-atribut)
 - [Izvori ključnih reči](#sr-izvori-kljucnih-reci)
@@ -45,6 +50,7 @@
 
 - [Overview](#en-overview)
 - [Features](#en-features)
+- [System Requirements](#en-system-requirements)
 - [Excluded attribute sets](#en-excluded-attribute-sets)
 - [Existing target attribute](#en-existing-target-attribute)
 - [Keyword sources](#en-keyword-sources)
@@ -111,6 +117,23 @@ Podešavanja modula: **Stores → Configuration → Extensions → Product Keywo
 - Podešavanje indeksiranja kataloške pretrage, detaljnosti logovanja i zadržavanja logova.
 - Navigaciona dugmad u Stores → Configuration → Extensions → Product Keywords Generator, uz ACL kontrolu pristupa.
 - Engleski Admin tekstovi i srpski latinični prevodi.
+
+<a id="sr-system-requirements"></a>
+
+## Sistemski zahtevi / System Requirements
+
+| Komponenta | Zahtev |
+|---|---|
+| Magento | Magento 2 instalacija sa standardnim Catalog, CatalogSearch, Backend, Config, Cron, EAV i UI modulima. Testirano na **2.4.7-p3**. |
+| PHP | **8.1–8.4**, uz izbor verzije kompatibilne sa konkretnom Magento instalacijom. Staging testiranje je potvrđeno na **8.3.33**. |
+| PHP ekstenzije | Standardne Magento PHP ekstenzije, uključujući `mbstring` za obradu ključnih reči. |
+| Composer | Composer za instalaciju i ažuriranje paketa `mb/module-product-keywords`. |
+| Ciljni atribut | Postojeći product atribut sa kodom `keywords`. |
+| Cron | Aktivan Magento cron za asinhrone poslove i redovnu obradu. |
+| Kataloška pretraga | Podešena Magento kataloška pretraga i indeksiranje; modul je namenjen generisanju ključnih reči za pretragu preko OpenSearch-a. |
+| Administracija | Admin nalog sa odgovarajućim ACL dozvolama za podešavanja i funkcije modula. |
+
+Potvrđeno testno okruženje za **v1.0.2**: **Magento 2.4.7-p3 / PHP 8.3.33**. Navedeni PHP raspon nije tvrdnja da je svaka kombinacija Magento i PHP verzije testirana.
 
 <a id="sr-iskljuceni-atribut-setovi"></a>
 
@@ -732,6 +755,23 @@ Module settings: **Stores → Configuration → Extensions → Product Keywords 
 - Configurable catalog search indexing, logging detail and log retention.
 - Navigation buttons under Stores → Configuration → Extensions → Product Keywords Generator with ACL access control.
 - English Admin text and Serbian Latin translations.
+
+<a id="en-system-requirements"></a>
+
+## System Requirements
+
+| Component | Requirement |
+|---|---|
+| Magento | A Magento 2 installation with the standard Catalog, CatalogSearch, Backend, Config, Cron, EAV and UI modules. Tested on **2.4.7-p3**. |
+| PHP | **8.1–8.4**, using a version compatible with the installed Magento release. Staging testing is confirmed on **8.3.33**. |
+| PHP extensions | Standard Magento PHP extensions, including `mbstring` for keyword processing. |
+| Composer | Composer to install and update `mb/module-product-keywords`. |
+| Target attribute | An existing product attribute with the code `keywords`. |
+| Cron | Active Magento cron for asynchronous jobs and regular processing. |
+| Catalog search | Configured Magento catalog search and indexing; the module generates keywords for OpenSearch-backed search. |
+| Administration | An Admin account with the appropriate ACL permissions for module settings and features. |
+
+Confirmed test environment for **v1.0.2**: **Magento 2.4.7-p3 / PHP 8.3.33**. The PHP range does not mean that every Magento and PHP version combination has been tested.
 
 <a id="en-excluded-attribute-sets"></a>
 
