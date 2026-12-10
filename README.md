@@ -1,5 +1,7 @@
 # Product Keywords Generator for Magento 2
 
+![MB Product Keywords - Generate keywords for Magento 2 catalog search](docs/images/readme-banner-en.png)
+
 ![Version 1.0.2](https://img.shields.io/badge/version-1.0.2-blue)
 ![Magento 2.4.7-p3 tested](https://img.shields.io/badge/Magento-2.4.7--p3%20tested-orange)
 ![PHP 8.1-8.4](https://img.shields.io/badge/PHP-8.1--8.4-777BB4)
